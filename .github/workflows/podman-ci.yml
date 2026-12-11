@@ -1,0 +1,21 @@
+name: Podman CI
+ 
+on: push
+ 
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v6
+ 
+      - name: Install Podman
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y podman
+ 
+      - name: Build container image
+        run: podman build -t my-first-app:v1 .
+ 
+      - name: Display images
+        run: podman images
